@@ -1,0 +1,47 @@
+<h1>Popular Games</h1>
+@if (popularGames().length == 0) {
+    <p>No rebo jocs del return</p>
+}
+@for (game of popularGames().slice(0,10); track $index) {
+    <h3>{{ game.title }}</h3>
+    @if(game.favorite) {
+        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+    } @else {
+        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+    }
+    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
+    <br>
+    <br>
+}
+
+<h1>New Releases</h1>
+@if (lastGames().length == 0) {
+    <p>No rebo jocs del return</p>
+}
+@for (game of lastGames().slice(0,10); track $index) {
+    <h3>{{ game.title }}</h3>
+    @if(game.favorite) {
+        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+    } @else {
+        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+    }
+    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
+    <br>
+    <br>
+}
+
+<h1>Recomended Games</h1>
+@if (recommendedGames().length == 0) {
+    <p>No has afegit encara cap joc favorit</p>
+}
+@for (game of recommendedGames().slice(0,10); track $index) {
+    <h3>{{ game.title }}</h3>
+    @if(game.favorite) {
+        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+    } @else {
+        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+    }
+    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
+    <br>
+    <br>
+}

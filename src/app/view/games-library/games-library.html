@@ -1,0 +1,13 @@
+<h1>Library</h1>
+
+@for (game of favoriteGames(); track $index) {
+    <h3>{{ game.title }}</h3>
+       @if(game.favorite) {
+        <fa-icon [icon]="squareMinus" (click)="removeGame(game)"></fa-icon>
+    } @else {
+        <fa-icon [icon]="squarePlus" (click)="addGame(game)"></fa-icon>
+    }
+    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
+    <br>
+    <br>
+}

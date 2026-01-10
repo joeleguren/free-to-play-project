@@ -1,0 +1,69 @@
+<br>
+<br>
+<label for="searchBox">Search</label>
+<input id="searchBox" type="text" [(ngModel)]="search">
+<br>
+<br>
+<label for="platformsSelect">Platform: </label>
+<select (change)="selectPlatform($event)" id="platformsSelect">
+    <option value="all">All platforms</option>
+    @for (platform of getPlatforms()(); track $index) {
+        <option [value]="platform.value">{{ platform.label }}</option>
+    }
+</select>
+<br>
+<br>
+<label for="genresSelect">Genre: </label>
+<select (change)="selectGenre($event)" id="genresSelect">
+    <option value="all">All genres</option>
+    @for (genre of getGenres()(); track $index) {
+        <option [value]="genre.value">{{ genre.label }}</option>
+    }
+</select>
+
+<!-- <br>
+<br>
+<label for="publishersSelect">Publisher filter</label>
+<select id="publishersSelect">
+    <option value="">All publishers</option>
+    @for (publisher of getPublishers()(); track $index) {
+        <option [value]="publisher">{{ publisher }}</option>
+    }
+</select>
+<br>
+<br>
+<label for="developersSelect">Developer filter</label>
+<select id="developersSelect">
+    <option value="">All developers</option>
+    @for (developer of getDevelopers()(); track $index) {
+        <option [value]="developer">{{ developer }}</option>
+    }
+</select> -->
+<br>
+<br>
+<label for="sortBySelect">Sort By: </label>
+<select (change)="selectSortingCriteria($event)" id="sortBySelect">
+    @for (sortingCriteria of getSortingCriteria()(); track $index) {
+        <option [value]="sortingCriteria.value">{{ sortingCriteria.label }}</option>
+    }
+</select>
+
+@for (game of games(); track $index) {
+    <h1>{{ game.title }}</h1>
+    @if(game.favorite) {
+        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+    } @else {
+        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+    }
+    <a [routerLink]="[(game.id)]">Obrir detall</a>
+    <br>
+    <br>
+}
+
+@if(games().length == 0) {
+    <h3>No hi ha jocs per mostrar</h3>
+}
+
+@if(totalGames()() > games().length) { <!-- Mentre hagi jocs per carregar, deixa carregar més -->
+    <button (click)="loadNewPage()">Load more</button>
+}
