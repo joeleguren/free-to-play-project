@@ -1,47 +1,139 @@
-<h1>Popular Games</h1>
-@if (popularGames().length == 0) {
-    <p>No rebo jocs del return</p>
-}
-@for (game of popularGames().slice(0,10); track $index) {
-    <h3>{{ game.title }}</h3>
-    @if(game.favorite) {
-        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
-    } @else {
-        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
-    }
-    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
-    <br>
-    <br>
-}
-
-<h1>New Releases</h1>
-@if (lastGames().length == 0) {
-    <p>No rebo jocs del return</p>
-}
-@for (game of lastGames().slice(0,10); track $index) {
-    <h3>{{ game.title }}</h3>
-    @if(game.favorite) {
-        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
-    } @else {
-        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
-    }
-    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
-    <br>
-    <br>
-}
-
-<h1>Recomended Games</h1>
-@if (recommendedGames().length == 0) {
-    <p>No has afegit encara cap joc favorit</p>
-}
-@for (game of recommendedGames().slice(0,10); track $index) {
-    <h3>{{ game.title }}</h3>
-    @if(game.favorite) {
-        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
-    } @else {
-        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
-    }
-    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
-    <br>
-    <br>
-}
+<div class="bg-dark text-light py-5"
+    style="background-image: linear-gradient(rgba(0,0,0,0.02), rgba(0,0,0,0.02)), url('banner.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;">
+    <div class="container text-start">
+        <h1 class="display-4 fw-medium" style="color: #ffffff">Play More. Pay Nothing.</h1>
+        <p class="lead fw-medium" style="color: #D1D5DB">Discover the best free-to-play games and build your personal library.</p>
+        <a [routerLink]="['/games']"class="btn btn-outline-success btn-lg mt-3">Browse Games</a>
+    </div>
+</div>
+<main class="container">
+    <div class="p-4">
+        <h1 style="color: #D1D5DB">Popular Games</h1>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @if (popularGames().length == 0) {
+                <p>No rebo jocs del return</p>
+            }
+            @for (game of popularGames().slice(0,3); track $index) {
+                <div class="col">
+                    <div class="card shadow">
+                        <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-9 text-start">
+                                    <h5 class="card-title">{{ game.title }}</h5>
+                                </div>
+                                <div class="col-3 text-end">
+                                    @for (icon of getPlatformIcons(game); track $index) {
+                                        <fa-icon class="card-title fs-5" [icon]="icon"></fa-icon>
+                                    }
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col text-start">
+                                    @if(game.favorite) {
+                                        <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+                                    } @else {
+                                        <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+                                    }
+                                </div>
+                                <div class="col text-end">
+                                    <div class="badge rounded-pill small">{{game.genre}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="p-4">
+        <h1 style="color: #D1D5DB">New Releases</h1>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @if (lastGames().length == 0) {
+                <p>No rebo jocs del return</p>
+            }
+            @for (game of lastGames().slice(0,3); track $index) {
+                <div class="col">
+                    <div class="card shadow">
+                        <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-9 text-start">
+                                    <h5 class="card-title">{{ game.title }}</h5>
+                                </div>
+                                <div class="col-3 text-end">
+                                    @for (icon of getPlatformIcons(game); track $index) {
+                                        <fa-icon class="card-title fs-5" [icon]="icon"></fa-icon>
+                                    }
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col text-start">
+                                    @if(game.favorite) {
+                                        <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+                                    } @else {
+                                        <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+                                    }
+                                </div>
+                                <div class="col text-end">
+                                    <div class="badge rounded-pill small">{{game.genre}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="p-4">
+        <h1 style="color: #D1D5DB">For You Games</h1>
+        @if (recommendedGames().length == 0) {
+            <div class="card">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <fa-icon class="card-title fs-2" [icon]="gamePadIcon"></fa-icon>
+                    <h5 class="card-title mb-0">Add games to your library to get personalized recommendations.</h5>
+                </div>
+            </div>
+        } @else {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @for (game of recommendedGames().slice(0,3); track $index) {
+                    <div class="col">
+                        <div class="card shadow">
+                            <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-9 text-start">
+                                        <h5 class="card-title">{{ game.title }}</h5>
+                                    </div>
+                                    <div class="col-3 text-end">
+                                        @for (icon of getPlatformIcons(game); track $index) {
+                                            <fa-icon class="card-title fs-5" [icon]="icon"></fa-icon>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col text-start">
+                                        @if(game.favorite) {
+                                            <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+                                        } @else {
+                                            <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+                                        }
+                                    </div>
+                                    <div class="col text-end">
+                                        <div class="badge rounded-pill small">{{game.genre}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <div class="text-center mb-5">
+        <a [routerLink]="['/games']"class="btn btn-outline-success mt-3">Explore More Games</a>
+    </div>
+</main>

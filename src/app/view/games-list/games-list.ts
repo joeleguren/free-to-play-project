@@ -88,4 +88,6 @@ export class GamesList {
   public removeFavoriteGame(game: Game) {
     return this._gameManager.removeFavoriteGame(game);
   }
+
+  
 }

@@ -1,9 +1,30 @@
 <header>
-    <img src="FreeToPlay-Logo.png" width="100" alt="FreeToPlay-Logo">
-    <br><br>
-    <a [routerLink]="['/home']">Home</a>
-    <br><br>
-    <a [routerLink]="['/games']">Games</a>
-    <br><br>
-    <a [routerLink]="['/library']">Library</a>
+    <nav class="navbar navbar-expand-lg bg-header rounded-bottom fixed-top">
+        <div class="container-fluid bg-header">
+            <a class="navbar-brand" [routerLink]="['/home']" >
+                <img src="FreeToPlay-Logo.png" width="100" alt="FreeToPlay-Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <fa-icon class="text-light" [icon]="bars"></fa-icon>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-light fs-5" [routerLink]="['/home']" routerLinkActive="active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a  class="nav-link text-light fs-5" [routerLink]="['/games']" routerLinkActive="active">Games</a>
+                    </li>
+                </ul>
+                <div class="d-flex me-2" role="search">
+                    <fa-icon class="fs-2 library-icon" [icon]="layerGroup" [routerLink]="['/library']"></fa-icon>
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-light fs-5" [routerLink]="['/library']" routerLinkActive="active">Library</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
 </header>
