@@ -6,7 +6,11 @@ import { RouterLink } from "@angular/router";
 import { GamesFilter } from '../../model/games-filter';
 import { faSquareMinus as faSquareMinus } from '@fortawesome/free-solid-svg-icons'
 import { faSquarePlus as faSquarePlus } from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import { faWindows } from '@fortawesome/free-brands-svg-icons';
+import { faChrome } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { Home } from '../home/home';
 
 @Component({
   selector: 'app-games-list',
@@ -18,16 +22,17 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 export class GamesList {
   public squareMinus = faSquareMinus;
   public squarePlus = faSquarePlus;
+  public magnifyingGlassIcon = faMagnifyingGlass;
+  public static windowsIcon = faWindows;
+  public static chromeIcon = faChrome;
 
   private _gameManager: GameManager = inject(GameManager);
   private _games: Signal<Game[]>; 
   private _search: WritableSignal<string> = signal("");
-  // private _loadedPages: WritableSignal<number>;
 
   constructor() {
     this._games = this._gameManager.games;
     this._search = this._gameManager.search;
-    // this._loadedPages = this._gameManager.loadedPages;
   }
 
   public get search(): WritableSignal<string> {
@@ -37,10 +42,19 @@ export class GamesList {
   public set search(search: string) {
     this._search.set(search);
   }
+
   public get games(): Signal<Game[]> {
     return this._games;
   }
 
+  public get windowsIcon(): any {
+    return GamesList.windowsIcon;
+  }
+
+  public get chromeIcon(): any {
+    return GamesList.chromeIcon;
+  }
+  
   public loadNewPage() {
     this._gameManager.loadNewPage();
   }
@@ -56,14 +70,6 @@ export class GamesList {
   public getGenres(): Signal<GamesFilter[]> {
     return this._gameManager.getGenres();
   } 
-
-  //  public getPublishers(): Signal<string[]> {
-  //   return this._gameManager.getPublishers();
-  // } 
-
-  // public getDevelopers(): Signal<string[]> {
-  //   return this._gameManager.getDevelopers();
-  // } 
 
   public getSortingCriteria(): Signal<GamesFilter[]> {
     return this._gameManager.getSortingCriteria();
@@ -87,7 +93,26 @@ export class GamesList {
 
   public removeFavoriteGame(game: Game) {
     return this._gameManager.removeFavoriteGame(game);
+  }  
+
+  public getIconsOfPlatforms(game: Game): any[] {
+    return GamesList.getPlatformIcons(game);
   }
 
-  
+  public static getPlatformIcons(game: Game): any[] {
+    let icons: any[] = [];
+
+    let platforms = game.platform.split(Home.SEPARATOR);
+
+    for (let index = 0; index < platforms.length; index++) {
+      if (platforms[index] == Home.WINDOWS_VALUE) {
+        icons.push(GamesList.windowsIcon);
+      } else {
+        icons.push(GamesList.chromeIcon);
+      }
+    }
+
+    return icons;
+  }
+
 }

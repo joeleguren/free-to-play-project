@@ -18,7 +18,7 @@
             }
             @for (game of popularGames().slice(0,3); track $index) {
                 <div class="col">
-                    <div class="card shadow">
+                    <div (click)="gameDetailRedirect(game)" class="card card-hover shadow">
                         <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
                         <div class="card-body">
                             <div class="row">
@@ -26,7 +26,7 @@
                                     <h5 class="card-title">{{ game.title }}</h5>
                                 </div>
                                 <div class="col-3 text-end">
-                                    @for (icon of getPlatformIcons(game); track $index) {
+                                    @for (icon of getIconsOfPlatforms(game); track $index) {
                                         <fa-icon class="card-title fs-5" [icon]="icon"></fa-icon>
                                     }
                                 </div>
@@ -57,7 +57,7 @@
             }
             @for (game of lastGames().slice(0,3); track $index) {
                 <div class="col">
-                    <div class="card shadow">
+                    <div class="card card-hover shadow">
                         <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
                         <div class="card-body">
                             <div class="row">
@@ -65,7 +65,7 @@
                                     <h5 class="card-title">{{ game.title }}</h5>
                                 </div>
                                 <div class="col-3 text-end">
-                                    @for (icon of getPlatformIcons(game); track $index) {
+                                    @for (icon of getIconsOfPlatforms(game); track $index) {
                                         <fa-icon class="card-title fs-5" [icon]="icon"></fa-icon>
                                     }
                                 </div>
@@ -101,7 +101,7 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                 @for (game of recommendedGames().slice(0,3); track $index) {
                     <div class="col">
-                        <div class="card shadow">
+                        <div class="card card-hover shadow">
                             <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
                             <div class="card-body">
                                 <div class="row">
@@ -109,7 +109,7 @@
                                         <h5 class="card-title">{{ game.title }}</h5>
                                     </div>
                                     <div class="col-3 text-end">
-                                        @for (icon of getPlatformIcons(game); track $index) {
+                                        @for (icon of getIconsOfPlatforms(game); track $index) {
                                             <fa-icon class="card-title fs-5" [icon]="icon"></fa-icon>
                                         }
                                     </div>

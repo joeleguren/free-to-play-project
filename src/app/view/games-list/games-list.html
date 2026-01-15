@@ -1,69 +1,78 @@
-<br>
-<br>
-<label for="searchBox">Search</label>
-<input id="searchBox" type="text" [(ngModel)]="search">
-<br>
-<br>
-<label for="platformsSelect">Platform: </label>
-<select (change)="selectPlatform($event)" id="platformsSelect">
-    <option value="all">All platforms</option>
-    @for (platform of getPlatforms()(); track $index) {
-        <option [value]="platform.value">{{ platform.label }}</option>
-    }
-</select>
-<br>
-<br>
-<label for="genresSelect">Genre: </label>
-<select (change)="selectGenre($event)" id="genresSelect">
-    <option value="all">All genres</option>
-    @for (genre of getGenres()(); track $index) {
-        <option [value]="genre.value">{{ genre.label }}</option>
-    }
-</select>
+<main class="container">
+    <div class="d-flex justify-content-center mt-2">
+        <div class="input-search-group d-flex align-items-center gap-1 p-1 px-2 shadow">
+            <label for="searchBox">
+                <fa-icon style="color: #E5E7EB; font-size: 1.5rem;" class="" [icon]="magnifyingGlassIcon"></fa-icon>
+            </label>
+            <input class="input-search" id="searchBox" type="text" [(ngModel)]="search" placeholder="Search...">
+        </div>
+    </div>
+    <div class="d-flex justify-content-center my-5">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                <label class="text-white flex-shrink-0" for="platformsSelect">Platform: </label>
+                <select class="form-select select-games-filter" (change)="selectPlatform($event)" id="platformsSelect">
+                    <option value="all">All platforms</option>
+                    @for (platform of getPlatforms()(); track $index) {
+                        <option [value]="platform.value">{{ platform.label }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                <label class="text-white flex-shrink-0" for="genresSelect">Genre: </label>
+                <select class="form-select select-games-filter" (change)="selectGenre($event)" id="genresSelect">
+                    <option value="all">All genres</option>
+                    @for (genre of getGenres()(); track $index) {
+                        <option [value]="genre.value">{{ genre.label }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                <label class="text-white flex-shrink-0" for="sortBySelect">Sort By: </label>
+                <select class="form-select select-games-filter" (change)="selectSortingCriteria($event)" id="sortBySelect">
+                    @for (sortingCriteria of getSortingCriteria()(); track $index) {
+                        <option [value]="sortingCriteria.value">{{ sortingCriteria.label }}</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        @for (game of games(); track $index) {
+            <div class="col d-flex">
+                <div class="card card-hover shadow h-100 w-100 mx-auto">
+                    <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ game.title }}</h5>
+                        <p class="card-text"> {{ game.short_description.slice(0,35) + "..." }}</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                @if(game.favorite) {
+                                    <fa-icon style="font-size: 1.2rem;" [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+                                } @else {
+                                    <fa-icon style="font-size: 1.2rem;" [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+                                }
+                            </div>
+                            <div class="d-flex align-items-center gap-1">
+                                <div class="badge rounded-pill small">{{game.genre}}</div>
+                                @for (icon of getIconsOfPlatforms(game); track $index) {
+                                    <fa-icon class="fs-5" [icon]="icon"></fa-icon>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 
-<!-- <br>
-<br>
-<label for="publishersSelect">Publisher filter</label>
-<select id="publishersSelect">
-    <option value="">All publishers</option>
-    @for (publisher of getPublishers()(); track $index) {
-        <option [value]="publisher">{{ publisher }}</option>
+    @if(games().length == 0) {
+        <h3>No hi ha jocs per mostrar</h3>
     }
-</select>
-<br>
-<br>
-<label for="developersSelect">Developer filter</label>
-<select id="developersSelect">
-    <option value="">All developers</option>
-    @for (developer of getDevelopers()(); track $index) {
-        <option [value]="developer">{{ developer }}</option>
+    
+    @if(totalGames()() > games().length) { <!-- Mentre hagi jocs per carregar, deixa carregar més -->
+        <div class="d-flex justify-content-center my-4">
+            <button class="btn-search-style" (click)="loadNewPage()">Load more</button>
+        </div>
     }
-</select> -->
-<br>
-<br>
-<label for="sortBySelect">Sort By: </label>
-<select (change)="selectSortingCriteria($event)" id="sortBySelect">
-    @for (sortingCriteria of getSortingCriteria()(); track $index) {
-        <option [value]="sortingCriteria.value">{{ sortingCriteria.label }}</option>
-    }
-</select>
-
-@for (game of games(); track $index) {
-    <h1>{{ game.title }}</h1>
-    @if(game.favorite) {
-        <fa-icon [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
-    } @else {
-        <fa-icon [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
-    }
-    <a [routerLink]="[(game.id)]">Obrir detall</a>
-    <br>
-    <br>
-}
-
-@if(games().length == 0) {
-    <h3>No hi ha jocs per mostrar</h3>
-}
-
-@if(totalGames()() > games().length) { <!-- Mentre hagi jocs per carregar, deixa carregar més -->
-    <button (click)="loadNewPage()">Load more</button>
-}
+</main>

@@ -8,6 +8,7 @@ import { faSquarePlus as faSquarePlus } from '@fortawesome/free-solid-svg-icons'
 import { faWindows } from '@fortawesome/free-brands-svg-icons';
 import { faChrome } from '@fortawesome/free-brands-svg-icons';
 import { faGamepad } from '@fortawesome/free-solid-svg-icons'
+import { GamesList } from '../games-list/games-list';
 @Component({
   selector: 'app-home',
   imports: [RouterModule, FontAwesomeModule],
@@ -15,14 +16,14 @@ import { faGamepad } from '@fortawesome/free-solid-svg-icons'
   styleUrl: './home.css',
 })
 export class Home {
-  private readonly SEPARATOR: string = ";";
-  private readonly WINDOWS_VALUE: string = "PC (Windows)";
-  private readonly BROWSER_VALUE: string = "Web Browser";
+  public static readonly SEPARATOR: string = ",";
+  public  static readonly WINDOWS_VALUE: string = "PC (Windows)";
+  public  static readonly BROWSER_VALUE: string = "Web Browser";
 
   public squareMinus = faSquareMinus;
   public squarePlus = faSquarePlus;
-  public windowsIcon = faWindows;
-  public chromeIcon = faChrome;
+  // public windowsIcon = faWindows;
+  // public chromeIcon = faChrome;
   public gamePadIcon = faGamepad;
 
   private _homeManager: HomeManager = inject(HomeManager);
@@ -48,6 +49,14 @@ export class Home {
     // console.log(JSON.stringify(this._recommendedGames()));
     return this._recommendedGames;
   }
+
+  public get windowsIcon(): any {
+    return GamesList.windowsIcon;
+  }
+
+  public get chromeIcon(): any {
+    return GamesList.chromeIcon;
+  }
   
   public addFavoriteGame(game: Game) {
     return this._homeManager.addFavoriteGame(game);
@@ -57,20 +66,13 @@ export class Home {
     return this._homeManager.removeFavoriteGame(game);
   }
 
-  public getPlatformIcons(game: Game): any[] {
-    let icons: any[] = [];
+  public getIconsOfPlatforms(game: Game): any[] {
+    return GamesList.getPlatformIcons(game);
+  }
 
-    let platforms = game.platform.split(this.SEPARATOR);
-
-    for (let index = 0; index < platforms.length; index++) {
-      if (platforms[index] == this.WINDOWS_VALUE) {
-        icons.push(this.windowsIcon);
-      } else {
-        icons.push(this.chromeIcon);
-      }
-    }
-
-    return icons;
+  gameDetailRedirect(game: Game) {
+    // Problema, m'obre el joc al donar-li favorit, avui a classe ho solucionem
+    console.log("masmdfsiadfbuyh");
   }
 
 }

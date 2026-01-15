@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
+
+
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #12151C;
@@ -8,6 +10,14 @@ body {
 
 .card {
     background-color: #212A3D;
+    color: #D1D5DB;           
+    border-radius: 12px;         
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.card-hover:hover {
+    transform: scale(1.03);      
+    cursor: pointer;            
 }
 
 .card-title {
@@ -17,4 +27,76 @@ body {
 .badge {
     background-color: #D0D0D0;
     color: #212A3D;
+}
+
+.input-search {
+    text-decoration: none;
+    background-color: #404040;
+    color: #E5E7EB; 
+    border: 0;
+    font-size: 1.1rem;
+}
+
+.input-search:focus {
+    outline: none;
+    border: 0;
+}
+
+.input-search::placeholder {
+    color: #B3BCCD;
+}
+
+.input-search-group {
+    background-color: #404040;
+    border-radius: 13px;
+    color: #E5E7EB; 
+}
+
+.select-games-filter {
+    border-radius: 13px;
+}
+
+.btn-search-style {
+    background-color: #404040; 
+    color: #E5E7EB;           
+    border: none;               
+    border-radius: 13px;       
+    padding: 0.5rem 1rem;     
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-search-style:hover {
+    background-color: #505050; 
+    transform: translateY(-1px);
+}
+
+.select-games-filter {
+    background-color: #404040;
+    color: #E5E7EB;  
+    border: none;
+    border-radius: 20px;
+    /* A partir d'aqui, propietats per poder personalitzat la fletxa del select */
+    background-image: url("data:image/svg+xml,%3Csvg fill='%23E5E7EB' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    -o-appearance: none;
+    appearance: none;
+    background-size: 1.2em 1.2em;
+
+}
+
+.select-games-filter::-ms-expand {
+    display: none; /*Evita que se muestre la flecha por defecto en versiones de IE*/
+}
+
+.select-games-filter:hover {
+    cursor: pointer;
+    background-color: #505050; 
+}
+
+.select-games-filter option:hover {
+  background-color: #505050;
 }
