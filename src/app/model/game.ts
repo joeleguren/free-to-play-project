@@ -15,6 +15,7 @@ export interface Game {
     description?: string,
     minimum_system_requirements?: any // Retorna objacte, massa simple per tipar-la.
     screenshots?: any[], // Retorna array de objecte, massa simple per tipar-la
+    game_url?: string
 
     // Favorit
     favorite?: boolean
@@ -34,5 +35,6 @@ export const EMPTY_GAME: Game = {
   status: '',
   description: '',
   minimum_system_requirements: {},
-  screenshots: []
+  screenshots: [],
+  game_url: ''
 };

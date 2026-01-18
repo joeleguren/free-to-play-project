@@ -1,13 +1,48 @@
-<h1>Library</h1>
-
-@for (game of favoriteGames(); track $index) {
-    <h3>{{ game.title }}</h3>
-       @if(game.favorite) {
-        <fa-icon [icon]="squareMinus" (click)="removeGame(game)"></fa-icon>
+<div class="container">
+    <h1 style="color: #D1D5DB">Library</h1>
+    @if (favoriteGames().length > 0) {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @for (game of favoriteGames(); track $index) {
+                <div class="col">
+                    <div (click)="gameDetailRedirect(game)" class="card card-hover shadow h-100 w-100 mx-auto">
+                        <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
+                        <div class="card-body d-flex flex-column">
+                            <div class="row">
+                                <div class="col-9 text-start">
+                                    <h5 class="card-title">{{ game.title }}</h5>
+                                </div>
+                                <div class="col-3 text-end">
+                                    @for (icon of getIconsOfPlatforms(game); track $index) {
+                                        <fa-icon class="card-title fs-5" [icon]="icon"></fa-icon>
+                                    }
+                                </div>
+                            </div>
+                            <div class="row mt-auto">
+                                <div class="col text-start">
+                                    @if(game.favorite) {
+                                        <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeGame(game, $event)"></fa-icon>
+                                    } @else {
+                                        <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addGame(game, $event)"></fa-icon>
+                                    }
+                                </div>
+                                <div class="col text-end">
+                                    <div class="badge rounded-pill small">{{game.genre}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
     } @else {
-        <fa-icon [icon]="squarePlus" (click)="addGame(game)"></fa-icon>
+        <div class="card">
+            <div class="card-body d-flex align-items-center gap-3">
+                <fa-icon class="card-title fs-2" [icon]="gamePadIcon"></fa-icon>
+                <h5 class="card-title mb-0">No games in your library yet</h5>
+            </div>
+        </div>
     }
-    <a [routerLink]="[('/games/' + game.id)]">Obrir detall</a>
-    <br>
-    <br>
-}
+    <div class="d-flex justify-content-center my-4">
+        <button class="btn-search-style" [routerLink]="['/games']" >Explore games</button>
+    </div>
+</div>

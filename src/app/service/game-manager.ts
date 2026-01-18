@@ -107,7 +107,7 @@ export class GameManager {
       error: (error: any) => {
         this._error.set(true);
         this._games.set([]);
-        console.error("Ha ocurrido un error:", error);
+        console.error("Ha sorgit un error:", error);
         subcription.unsubscribe();
       },
       complete: () => {}
@@ -141,7 +141,7 @@ export class GameManager {
 
   /**
    * 
-   * @returns Nombre total de jocs aplicant cercador
+   * @returns Nombre total de jocs aplicant cercador (sense paginador)
    */
   public totalGames(): Signal<number> {
      const games = this._games();
@@ -151,34 +151,12 @@ export class GameManager {
   }
 
   public getPlatforms(): Signal<GamesFilter[]> {
-    // return signal(this._games().map(game => game.platform)
-    //   .sort() // Ordenem per a que el nostre filter següent funcioni bé
-    //   .filter((platform, index, arr) => index === 0 || platform !== arr[index - 1])) // Si es la primera posició o la plataforma es diferent a la plataforma anterior
-    //   .asReadonly();
     return signal<GamesFilter[]>(this.PLATFORMS);
   } 
 
   public getGenres(): Signal<GamesFilter[]> {
-    // return signal(this._games().map(game => game.genre)
-    //   .sort() // Ordenem per a que el nostre filter següent funcioni bé
-    //   .filter((genre, index, arr) => index === 0 || genre !== arr[index - 1])) // Si es la primera posició o el génere es diferent al génere anterior
-    //   .asReadonly();
     return signal<GamesFilter[]>(this.CATEGORIES);
   } 
-
-  // public getPublishers(): Signal<string[]> {
-  //   return signal(this._games().map(game => game.publisher)
-  //     .sort() // Ordenem per a que el nostre filter següent funcioni bé
-  //     .filter((publisher, index, arr) => index === 0 || publisher !== arr[index - 1])) // Si es la primera posició o el publisher es diferent al publisher anterior
-  //     .asReadonly();
-  // } 
-
-  // public getDevelopers(): Signal<string[]> {
-  //   return signal(this._games().map(game => game.developer)
-  //     .sort() // Ordenem per a que el nostre filter següent funcioni bé
-  //     .filter((developer, index, arr) => index === 0 || developer !== arr[index - 1])) // Si es la primera posició o el developer es diferent al developer anterior
-  //     .asReadonly();
-  // } 
 
   public getSortingCriteria(): Signal<GamesFilter[]> {
     return signal<GamesFilter[]>(this.SORTING_CRITERIA);

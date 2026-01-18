@@ -1,11 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-
-
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #12151C;
-    padding-top: 140px;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+    margin-bottom: 140px;
+}
+
+main {
+    /* Fa que el main ocupi tot l'espai disponible */
+    flex: 1; 
 }
 
 .card {
@@ -88,10 +100,6 @@ body {
 
 }
 
-.select-games-filter::-ms-expand {
-    display: none; /*Evita que se muestre la flecha por defecto en versiones de IE*/
-}
-
 .select-games-filter:hover {
     cursor: pointer;
     background-color: #505050; 
@@ -99,4 +107,18 @@ body {
 
 .select-games-filter option:hover {
   background-color: #505050;
+}
+
+.green-icon {
+    transition: color 0.3s ease, text-shadow 0.4s ease;
+}
+
+.green-icon:hover {
+    cursor: pointer;
+    color: #22C55E !important; 
+    text-shadow:
+        0 0 6px rgba(34, 197, 94, 0.9),
+        0 0 12px rgba(34, 197, 94, 0.7),
+        0 0 20px rgba(34, 197, 94, 0.6),
+        0 0 30px rgba(34, 197, 94, 0.4);
 }

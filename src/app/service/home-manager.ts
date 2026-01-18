@@ -9,6 +9,10 @@ import { GameLibraryManager } from './game-library-manager';
   providedIn: 'root',
 })
 export class HomeManager {
+  private readonly RPG_VALUE: string = "RPG";
+  private readonly ARPG_VALUE: string = "ARPG";
+  private readonly RPG_NEW_VALUE: string = "action-rpg";
+
   private _gameLibraryManager: GameLibraryManager = inject(GameLibraryManager);
 
   private _http: HttpClient = inject(HttpClient); 
@@ -23,7 +27,7 @@ export class HomeManager {
     this._favoriteCategory = this._gameLibraryManager.favoriteCategory;
 
     effect(() => {
-      if (this._favoriteCategory()) {
+      if (this._favoriteCategory()) { // Si hi ha categoria preferida
         this.getRecommendedGames();
       } else {
         this._recommendedGames.set([]);
@@ -94,11 +98,18 @@ export class HomeManager {
 
   public getRecommendedGames() {
 
-    if (this._favoriteCategory()) {
+    if (this._favoriteCategory()) { 
+      let gameFavoriteCategory: string = this._favoriteCategory();
+
+      // Aqui hi ha un petit buit de l'API, no existeix categoria RPG, però hi ha jocs que la contenen.
+      if(gameFavoriteCategory == this.RPG_VALUE || gameFavoriteCategory == this.ARPG_VALUE) {
+        gameFavoriteCategory = this.RPG_NEW_VALUE;
+      }
+
       // Aquesta consulta, retorna una llista de jocs, la categoria recomanada, i ordenat per popularitat
       let query: GamesQuery = new GamesQuery(API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.GAMES,
         "",
-        API_CONFIG.PARAMS.CATEGORY + "=" + this._favoriteCategory(),
+        API_CONFIG.PARAMS.CATEGORY + "=" + gameFavoriteCategory,
         API_CONFIG.PARAMS.SORT + "=popularity");
 
       let subscription = this._http.get<Game[]>(query.getQuery(), { headers: API_CONFIG.HEADERS }).subscribe({

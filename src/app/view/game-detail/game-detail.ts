@@ -3,7 +3,9 @@ import { GameManager } from '../../service/game-manager';
 import { EMPTY_GAME, Game } from '../../model/game';
 import { faSquareMinus as faSquareMinus } from '@fortawesome/free-solid-svg-icons'
 import { faSquarePlus as faSquarePlus } from '@fortawesome/free-solid-svg-icons'
+import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { GamesList } from '../games-list/games-list';
 
 @Component({
   selector: 'app-game-detail',
@@ -14,6 +16,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 export class GameDetail {
   public squareMinus = faSquareMinus;
   public squarePlus = faSquarePlus;
+  public circleExclamationIcon = faCircleExclamation;
 
   private _gameManager: GameManager = inject(GameManager);
   public id: InputSignal<number> = input.required<number>();
@@ -47,5 +50,9 @@ export class GameDetail {
 
   public removeFavoriteGame() {
     return this._gameManager.removeFavoriteGame(this._game());
+  }
+
+  public getIconsOfPlatforms(game: Game): any[] {
+    return GamesList.getPlatformIcons(game);
   }
 }

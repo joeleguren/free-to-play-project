@@ -6,7 +6,7 @@
     <div class="container text-start">
         <h1 class="display-4 fw-medium" style="color: #ffffff">Play More. Pay Nothing.</h1>
         <p class="lead fw-medium" style="color: #D1D5DB">Discover the best free-to-play games and build your personal library.</p>
-        <a [routerLink]="['/games']"class="btn btn-outline-success btn-lg mt-3">Browse Games</a>
+        <a [routerLink]="['/games']" class="btn btn-success btn-lg mt-3">Browse Games</a>
     </div>
 </div>
 <main class="container">
@@ -18,9 +18,9 @@
             }
             @for (game of popularGames().slice(0,3); track $index) {
                 <div class="col">
-                    <div (click)="gameDetailRedirect(game)" class="card card-hover shadow">
+                    <div (click)="gameDetailRedirect(game)" class="card card-hover shadow h-100 w-100 mx-auto">
                         <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
-                        <div class="card-body">
+                        <div class="card-body d-flex flex-column">
                             <div class="row">
                                 <div class="col-9 text-start">
                                     <h5 class="card-title">{{ game.title }}</h5>
@@ -31,12 +31,12 @@
                                     }
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row mt-auto">
                                 <div class="col text-start">
                                     @if(game.favorite) {
-                                        <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+                                        <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game, $event)"></fa-icon>
                                     } @else {
-                                        <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+                                        <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game, $event)"></fa-icon>
                                     }
                                 </div>
                                 <div class="col text-end">
@@ -57,9 +57,9 @@
             }
             @for (game of lastGames().slice(0,3); track $index) {
                 <div class="col">
-                    <div class="card card-hover shadow">
+                    <div (click)="gameDetailRedirect(game)" class="card card-hover shadow h-100 w-100 mx-auto">
                         <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
-                        <div class="card-body">
+                        <div class="card-body d-flex flex-column">
                             <div class="row">
                                 <div class="col-9 text-start">
                                     <h5 class="card-title">{{ game.title }}</h5>
@@ -70,12 +70,12 @@
                                     }
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row mt-auto">
                                 <div class="col text-start">
                                     @if(game.favorite) {
-                                        <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+                                        <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game, $event)"></fa-icon>
                                     } @else {
-                                        <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+                                        <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game, $event)"></fa-icon>
                                     }
                                 </div>
                                 <div class="col text-end">
@@ -89,7 +89,7 @@
         </div>
     </div>
     <div class="p-4">
-        <h1 style="color: #D1D5DB">For You Games</h1>
+        <h1 style="color: #D1D5DB">Recommended for You</h1>
         @if (recommendedGames().length == 0) {
             <div class="card">
                 <div class="card-body d-flex align-items-center gap-3">
@@ -101,9 +101,9 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                 @for (game of recommendedGames().slice(0,3); track $index) {
                     <div class="col">
-                        <div class="card card-hover shadow">
+                        <div (click)="gameDetailRedirect(game)" class="card card-hover shadow h-100 w-100 mx-auto">
                             <img [src]="game.thumbnail" class="card-img-top" [alt]="game.thumbnail">
-                            <div class="card-body">
+                            <div class="card-body d-flex flex-column">
                                 <div class="row">
                                     <div class="col-9 text-start">
                                         <h5 class="card-title">{{ game.title }}</h5>
@@ -114,12 +114,12 @@
                                         }
                                     </div>
                                 </div>
-                                <div class="row">
+                                <div class="row mt-auto">
                                     <div class="col text-start">
                                         @if(game.favorite) {
-                                            <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game)"></fa-icon>
+                                            <fa-icon class="card-title fs-5" [icon]="squareMinus" (click)="removeFavoriteGame(game, $event)"></fa-icon>
                                         } @else {
-                                            <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game)"></fa-icon>
+                                            <fa-icon class="card-title fs-5" [icon]="squarePlus" (click)="addFavoriteGame(game, $event)"></fa-icon>
                                         }
                                     </div>
                                     <div class="col text-end">
@@ -134,6 +134,6 @@
         }
     </div>
     <div class="text-center mb-5">
-        <a [routerLink]="['/games']"class="btn btn-outline-success mt-3">Explore More Games</a>
+        <button [routerLink]="['/games']" class="btn-search-style mt-3">Explore More Games</button>
     </div>
 </main>

@@ -1,5 +1,6 @@
 import { computed, Injectable, Signal, signal, WritableSignal } from '@angular/core';
 import { Game } from '../model/game';
+import { GamesList } from '../view/games-list/games-list';
 
 @Injectable({
   providedIn: 'root',
@@ -64,6 +65,11 @@ export class GameLibraryManager {
     this.saveGames();
   }
 
+  /**
+   * Comprova si el joc existeix a la biblioteca
+   * @param gameId Id del joc a comprovar
+   * @returns True si existeix
+   */
   public isFavorite(gameId: number): boolean {
     // Retorna true si el joc es favorit
     return this._favoriteGames().some(g => g.id === gameId);
@@ -73,10 +79,19 @@ export class GameLibraryManager {
     localStorage.setItem(this.FAVORITES_ARR_NAME, JSON.stringify(this._favoriteGames()));
   }
 
+  /**
+   * Recorre tots els jocs, i per cadascún, comprova si existeix a la biblioteca, si és així, el marca en favorit
+   * @param games Llista de jocs a marcar
+   * @returns La llista de jocs, amb els jocs marcats com a favorits si fos el cas
+   */
   public markFavorites(games: Game[]): Game[] {
     return games.map(game => ({
       ...game,
       favorite: this.isFavorite(game.id)
     }));
+  }
+
+  public getIconsOfPlatforms(game: Game) {
+    return GamesList.getPlatformIcons(game);
   }
 }

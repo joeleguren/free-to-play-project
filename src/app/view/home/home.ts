@@ -1,12 +1,10 @@
 import { Component, inject, signal, Signal, WritableSignal } from '@angular/core';
 import { HomeManager } from '../../service/home-manager';
 import { Game } from '../../model/game';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faSquareMinus as faSquareMinus } from '@fortawesome/free-solid-svg-icons'
 import { faSquarePlus as faSquarePlus } from '@fortawesome/free-solid-svg-icons'
-import { faWindows } from '@fortawesome/free-brands-svg-icons';
-import { faChrome } from '@fortawesome/free-brands-svg-icons';
 import { faGamepad } from '@fortawesome/free-solid-svg-icons'
 import { GamesList } from '../games-list/games-list';
 @Component({
@@ -22,10 +20,9 @@ export class Home {
 
   public squareMinus = faSquareMinus;
   public squarePlus = faSquarePlus;
-  // public windowsIcon = faWindows;
-  // public chromeIcon = faChrome;
   public gamePadIcon = faGamepad;
 
+  private _router: Router = inject(Router);
   private _homeManager: HomeManager = inject(HomeManager);
   private _popularGames: Signal<Game[]> = signal<Game[]>([]);
   private _lastGames: Signal<Game[]> = signal<Game[]>([]);
@@ -58,11 +55,13 @@ export class Home {
     return GamesList.chromeIcon;
   }
   
-  public addFavoriteGame(game: Game) {
+  public addFavoriteGame(game: Game, $event: any) {
+    $event.stopPropagation(); // Parem la propagació de l'esdeveniment click, això farà que no obri el game detail
     return this._homeManager.addFavoriteGame(game);
   }
 
-  public removeFavoriteGame(game: Game) {
+  public removeFavoriteGame(game: Game, $event: any) {
+    $event.stopPropagation(); // Parem la propagació de l'esdeveniment click, això farà que no obri el game detail
     return this._homeManager.removeFavoriteGame(game);
   }
 
@@ -70,9 +69,8 @@ export class Home {
     return GamesList.getPlatformIcons(game);
   }
 
-  gameDetailRedirect(game: Game) {
-    // Problema, m'obre el joc al donar-li favorit, avui a classe ho solucionem
-    console.log("masmdfsiadfbuyh");
+  public gameDetailRedirect(game: Game) {
+    this._router.navigate(['/games/' + game.id]);
   }
 
 }

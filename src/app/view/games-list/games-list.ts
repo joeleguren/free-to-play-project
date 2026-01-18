@@ -2,19 +2,20 @@ import { Component, computed, inject, NgModule, Signal, signal, WritableSignal }
 import { GameManager } from '../../service/game-manager';
 import { Game } from '../../model/game';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { GamesFilter } from '../../model/games-filter';
 import { faSquareMinus as faSquareMinus } from '@fortawesome/free-solid-svg-icons'
 import { faSquarePlus as faSquarePlus } from '@fortawesome/free-solid-svg-icons'
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import { faWindows } from '@fortawesome/free-brands-svg-icons';
 import { faChrome } from '@fortawesome/free-brands-svg-icons';
+import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Home } from '../home/home';
 
 @Component({
   selector: 'app-games-list',
-  imports: [FormsModule, RouterLink, FontAwesomeModule],
+  imports: [FormsModule, FontAwesomeModule],
   templateUrl: './games-list.html',
   styleUrl: './games-list.css',
 })
@@ -25,7 +26,9 @@ export class GamesList {
   public magnifyingGlassIcon = faMagnifyingGlass;
   public static windowsIcon = faWindows;
   public static chromeIcon = faChrome;
+  public circleExclamationIcon = faCircleExclamation;
 
+  private _router: Router = inject(Router);
   private _gameManager: GameManager = inject(GameManager);
   private _games: Signal<Game[]>; 
   private _search: WritableSignal<string> = signal("");
@@ -87,11 +90,13 @@ export class GamesList {
     this._gameManager.selectSortingCriteria($event);
   }
 
-  public addFavoriteGame(game: Game) {
+  public addFavoriteGame(game: Game, $event: any) {
+    $event.stopPropagation(); // Parem la propagació de l'esdeveniment click, això farà que no obri el game detail
     return this._gameManager.addFavoriteGame(game);
   }
 
-  public removeFavoriteGame(game: Game) {
+  public removeFavoriteGame(game: Game, $event: any) {
+    $event.stopPropagation(); // Parem la propagació de l'esdeveniment click, això farà que no obri el game detail
     return this._gameManager.removeFavoriteGame(game);
   }  
 
@@ -99,20 +104,28 @@ export class GamesList {
     return GamesList.getPlatformIcons(game);
   }
 
+  /**
+   * Retorna un array de les icones de les plataformes del joc
+   * @param game El joc a comprovar les plataformes
+   * @returns Un array amb les icones corresponents a les plataformes on està disponible el joc
+   */
   public static getPlatformIcons(game: Game): any[] {
     let icons: any[] = [];
 
     let platforms = game.platform.split(Home.SEPARATOR);
 
     for (let index = 0; index < platforms.length; index++) {
-      if (platforms[index] == Home.WINDOWS_VALUE) {
-        icons.push(GamesList.windowsIcon);
-      } else {
+      if (platforms[index].trim() == Home.BROWSER_VALUE) {
         icons.push(GamesList.chromeIcon);
+      } else {
+        icons.push(GamesList.windowsIcon);
       }
     }
 
     return icons;
   }
 
+  public gameDetailRedirect(game: Game) {
+    this._router.navigate(['/games/' + game.id]);
+  }
 }
