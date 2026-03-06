@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, InputSignal, signal, Signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, InputSignal, signal, Signal, WritableSignal } from '@angular/core';
 import { GameManager } from '../../service/game-manager';
 import { EMPTY_GAME, Game } from '../../model/game';
 import { faSquareMinus as faSquareMinus } from '@fortawesome/free-solid-svg-icons'
@@ -12,6 +12,7 @@ import { GamesList } from '../games-list/games-list';
   imports: [FontAwesomeModule],
   templateUrl: './game-detail.html',
   styleUrl: './game-detail.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameDetail {
   public squareMinus = faSquareMinus;

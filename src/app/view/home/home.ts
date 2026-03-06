@@ -1,4 +1,4 @@
-import { Component, inject, signal, Signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, Signal, WritableSignal } from '@angular/core';
 import { HomeManager } from '../../service/home-manager';
 import { Game } from '../../model/game';
 import { Router, RouterModule } from '@angular/router';
@@ -12,6 +12,7 @@ import { GamesList } from '../games-list/games-list';
   imports: [RouterModule, FontAwesomeModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
   public static readonly SEPARATOR: string = ",";

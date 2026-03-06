@@ -52,16 +52,19 @@
                 </div>
             </div>
         </div>
-        <h1 class="fs-1 mt-4" style="color: #D1D5DB">Minimum System Requirements</h1>
-        <div class="card">
-            <div class="card-body">
-                <p class="card-text my-1"><span style="color: #B4B4B4;">Operative System: </span>{{ game().minimum_system_requirements.os }}</p>
-                <p class="card-text my-1"><span style="color: #B4B4B4;">Processor: </span> {{ game().minimum_system_requirements.processor }}</p>
-                <p class="card-text my-1"> <span style="color: #B4B4B4;">Memory: </span>{{ game().minimum_system_requirements.memory }}</p>
-                <p class="card-text my-1"> <span style="color: #B4B4B4;">Graphics: </span>{{ game().minimum_system_requirements.graphics }}</p>
-                <p class="card-text my-1"> <span style="color: #B4B4B4;">Storage: </span>{{ game().minimum_system_requirements.storage }}</p>
+        <!-- Sol mostrem requisits si existeix, per evitar problemes mostrant propietats que no existeixen -->
+        @if(game().minimum_system_requirements) {
+            <h1 class="fs-1 mt-4" style="color: #D1D5DB">Minimum System Requirements</h1>
+            <div class="card">
+                <div class="card-body">
+                    <p class="card-text my-1"><span style="color: #B4B4B4;">Operative System: </span>{{ game().minimum_system_requirements.os }}</p>
+                    <p class="card-text my-1"><span style="color: #B4B4B4;">Processor: </span> {{ game().minimum_system_requirements.processor }}</p>
+                    <p class="card-text my-1"> <span style="color: #B4B4B4;">Memory: </span>{{ game().minimum_system_requirements.memory }}</p>
+                    <p class="card-text my-1"> <span style="color: #B4B4B4;">Graphics: </span>{{ game().minimum_system_requirements.graphics }}</p>
+                    <p class="card-text my-1"> <span style="color: #B4B4B4;">Storage: </span>{{ game().minimum_system_requirements.storage }}</p>
+                </div>
             </div>
-        </div>
+        }
     } @else {
         <!-- El joc no s'ha trobat, o encara no ha carregat -->
         <div class="card">

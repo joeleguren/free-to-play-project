@@ -11,7 +11,11 @@
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             <div class="col d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
                 <label class="text-white flex-shrink-0" for="platformsSelect">Platform: </label>
-                <select class="form-select select-games-filter" (change)="selectPlatform($event)" id="platformsSelect">
+
+                <!-- Aquest select d'abaix es l'antic sense usar ngModel -->
+                <!-- <select class="form-select select-games-filter" (change)="selectPlatform($event)" id="platformsSelect"> -->
+                <!-- Aqui nou select utilitzar ngModel -->
+                <select class="form-select select-games-filter" [(ngModel)]="selectedPlatform" id="platformsSelect">
                     <option value="all">All platforms</option>
                     @for (platform of getPlatforms()(); track $index) {
                         <option [value]="platform.value">{{ platform.label }}</option>
@@ -20,7 +24,11 @@
             </div>
             <div class="col d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
                 <label class="text-white flex-shrink-0" for="genresSelect">Genre: </label>
-                <select class="form-select select-games-filter" (change)="selectGenre($event)" id="genresSelect">
+                
+                <!-- Aquest select d'abaix es l'antic sense usar ngModel -->
+                <!-- <select class="form-select select-games-filter" (change)="selectGenre($event)" id="genresSelect"> -->
+                <!-- Aqui nou select utilitzar ngModel -->    
+                <select class="form-select select-games-filter" [(ngModel)]="selectedGenre"  id="genresSelect">
                     <option value="all">All genres</option>
                     @for (genre of getGenres()(); track $index) {
                         <option [value]="genre.value">{{ genre.label }}</option>
@@ -29,7 +37,11 @@
             </div>
             <div class="col d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
                 <label class="text-white flex-shrink-0" for="sortBySelect">Sort By: </label>
-                <select class="form-select select-games-filter" (change)="selectSortingCriteria($event)" id="sortBySelect">
+
+                <!-- Aquest select d'abaix es l'antic sense usar ngModel -->
+                <!-- <select class="form-select select-games-filter" (change)="selectSortingCriteria($event)" id="sortBySelect"> -->
+                <!-- Aqui nou select utilitzar ngModel -->    
+                <select class="form-select select-games-filter" [(ngModel)]="selectedSort" id="sortBySelect">
                     @for (sortingCriteria of getSortingCriteria()(); track $index) {
                         <option [value]="sortingCriteria.value">{{ sortingCriteria.label }}</option>
                     }

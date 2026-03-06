@@ -1,4 +1,4 @@
-import { Component, computed, inject, NgModule, Signal, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, NgModule, Signal, signal, WritableSignal } from '@angular/core';
 import { GameManager } from '../../service/game-manager';
 import { Game } from '../../model/game';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +18,7 @@ import { Home } from '../home/home';
   imports: [FormsModule, FontAwesomeModule],
   templateUrl: './games-list.html',
   styleUrl: './games-list.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class GamesList {
@@ -57,7 +58,28 @@ export class GamesList {
   public get chromeIcon(): any {
     return GamesList.chromeIcon;
   }
-  
+
+  // Afegim accessors get dels filtres seleccionats per l'usuari.
+  public get selectedPlatform(): string { return this._gameManager.currentPlatform(); }
+
+  public get selectedGenre(): string  { return this._gameManager.currentGenre(); }
+
+  public get selectedSort(): string  { return this._gameManager.currentSort(); }
+
+  // Afegim setters dels filtres seleccionats per l'usuari.
+  public set selectedPlatform(value: string) {
+    this._gameManager.selectPlatform(value);
+  }
+
+  public set selectedGenre(value: string) {
+    this._gameManager.selectGenre(value);
+  }
+
+  public set selectedSort(value: string) {
+    this._gameManager.selectSortingCriteria(value);
+  }
+
+  // Avisar al service per carregar una nova pàgina.  
   public loadNewPage() {
     this._gameManager.loadNewPage();
   }
@@ -76,18 +98,6 @@ export class GamesList {
 
   public getSortingCriteria(): Signal<GamesFilter[]> {
     return this._gameManager.getSortingCriteria();
-  }
-
-  public selectPlatform($event: any) {
-    this._gameManager.selectPlatform($event);
-  }
-
-  public selectGenre($event: any) {
-    this._gameManager.selectGenre($event);
-  }
-
-  public selectSortingCriteria($event: any) {
-    this._gameManager.selectSortingCriteria($event);
   }
 
   public addFavoriteGame(game: Game, $event: any) {

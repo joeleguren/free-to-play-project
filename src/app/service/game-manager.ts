@@ -49,6 +49,11 @@ export class GameManager {
   private _loadedPages: WritableSignal<number> = signal<number>(1);
   private _gamesQuery: WritableSignal<GamesQuery> = signal<GamesQuery>(new GamesQuery(API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.GAMES,"","",""));
   
+  // Filtres actuals, públics, ja que únicament donen informació pública dels
+  // filtres elegits per l'usuari.
+  public currentPlatform: WritableSignal<string> = signal<string>("all");
+  public currentGenre: WritableSignal<string> = signal<string>("all");
+  public currentSort: WritableSignal<string> = signal<string>("relevance");
 
   constructor() {
     this.retrieveGames();
@@ -162,19 +167,32 @@ export class GameManager {
     return signal<GamesFilter[]>(this.SORTING_CRITERIA);
   }
 
-  public selectPlatform($event: any) {
+  /**
+   * Selecciona el filtre, l'aplica a l'objecte 'GamesQuery' y recarrega la llista de jocs.
+   * @param $event 
+   */
+  public selectPlatform(value: string) {
+    // Actualitzem plataforma filtre actual seleccionat
+    this.currentPlatform.set(value);
+    this._loadedPages.set(1); // Reset pagines carregades
+
+    // Actualitzem llista
     this._gamesQuery.update((gamesQuery) => {
-      gamesQuery.setPlatform(API_CONFIG.PARAMS.PLATFORM + "=" + $event.target.value);
+      gamesQuery.setPlatform(API_CONFIG.PARAMS.PLATFORM + "=" + value);
       // gamesQuery.setPlatform($event.target.value);
       return gamesQuery;
     });
     this.retrieveGames(); // Recarreguem llista jocs
   }
 
-  public selectGenre($event: any) {
-    let category: string = API_CONFIG.PARAMS.CATEGORY + "=" + $event.target.value;
+  public selectGenre(value: string) {
+    // Actualitzem genre filtre actual seleccionat
+    this.currentGenre.set(value);
+    this._loadedPages.set(1); // Reset pagines carregades
 
-    if ($event.target.value == "all") category = "";
+    let category: string = API_CONFIG.PARAMS.CATEGORY + "=" + value;
+
+    if (value == "all") category = "";
     
     this._gamesQuery.update((gamesQuery) => {
       gamesQuery.setCategory(category);
@@ -184,10 +202,13 @@ export class GameManager {
     this.retrieveGames(); // Recarreguem llista jocs
   }
 
-  public selectSortingCriteria($event: any) {
+  public selectSortingCriteria(value: string) {
+    // Actualitzem sorting critera filtre actual seleccionat
+    this.currentSort.set(value);
+    this._loadedPages.set(1); // Reset pagines carregades
 
     this._gamesQuery.update((gamesQuery) => {
-      gamesQuery.setSortingCriteria(API_CONFIG.PARAMS.SORT + "=" + $event.target.value);
+      gamesQuery.setSortingCriteria(API_CONFIG.PARAMS.SORT + "=" + value);
       // gamesQuery.setPlatform($event.target.value);
       return gamesQuery;
     });

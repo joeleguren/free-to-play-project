@@ -1,4 +1,4 @@
-import { Component, inject, Signal, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Signal, signal, WritableSignal } from '@angular/core';
 import { GameLibraryManager } from '../../service/game-library-manager';
 import { Game } from '../../model/game';
 import { Router, RouterModule } from '@angular/router';
@@ -13,7 +13,9 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
   imports: [RouterModule, FontAwesomeModule],
   templateUrl: './games-library.html',
   styleUrl: './games-library.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class GamesLibrary {
   public squareMinus = faSquareMinus;
   public squarePlus = faSquarePlus;
